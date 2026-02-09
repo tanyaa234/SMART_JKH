@@ -1,0 +1,256 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Тарифы - УК "Домовой"</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .font-size-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--text-color);
+            margin-left: 1rem;
+            padding: 0.5rem;
+            border-radius: 50%;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+        }
+
+        .font-size-btn:hover {
+            background: var(--bg-light);
+            color: var(--primary-color);
+        }
+
+        .font-size-btn.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        body.large-font {
+            font-size: 1.2em;
+        }
+
+        body.large-font h1 {
+            font-size: 2.5rem;
+        }
+
+        body.large-font h2 {
+            font-size: 2rem;
+        }
+
+        body.large-font h3 {
+            font-size: 1.5rem;
+        }
+
+        body.large-font p,
+        body.large-font li,
+        body.large-font span,
+        body.large-font a,
+        body.large-font input,
+        body.large-font textarea,
+        body.large-font select,
+        body.large-font button {
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>УК "Домовой"</h1>
+                    <span>Умное управление вашим домом</span>
+                </div>
+                <nav class="nav">
+                    <a href="{{ url_for('index') }}" class="nav-link">Главная</a>
+                    <a href="{{ url_for('services') }}" class="nav-link">Услуги</a>
+                    <a href="{{ url_for('tariffs') }}" class="nav-link active">Тарифы</a>
+                    <a href="{{ url_for('contacts') }}" class="nav-link">Обращения</a>
+                    <a href="{{ url_for('events') }}" class="nav-link">Календарь</a>
+                    <a href="{{ url_for('personal') }}" class="nav-link login-btn">Личный кабинет</a>
+                </nav>
+                <button id="font-size-toggle" class="font-size-btn" title="Увеличить шрифт">
+                    <i class="fas fa-eye"></i>
+                </button>
+                <button class="mobile-menu-btn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <div class="page-hero-content">
+                    <h1>Тарифы на услуги</h1>
+                    <p>Прозрачная система расчетов за жилищно-коммунальные услуги</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="tariffs-section">
+            <div class="container">
+                <div class="tariffs-notice">
+                    <div class="notice-icon">ℹ️</div>
+                    <div class="notice-content">
+                        <p>Тарифы указаны в рублях и могут изменяться в соответствии с решениями регулирующих органов. Актуальные тарифы всегда доступны в личном кабинете.</p>
+                    </div>
+                </div>
+
+                <div class="tariffs-category">
+                    <h2>Коммунальные услуги</h2>
+                    <div class="tariffs-table">
+                        <div class="table-header">
+                            <div class="table-cell">Услуга</div>
+                            <div class="table-cell">Единица измерения</div>
+                            <div class="table-cell">Тариф, руб.</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="table-cell">Холодное водоснабжение</div>
+                            <div class="table-cell">куб. метр</div>
+                            <div class="table-cell">45,80</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="table-cell">Горячее водоснабжение</div>
+                            <div class="table-cell">куб. метр</div>
+                            <div class="table-cell">198,50</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="table-cell">Водоотведение</div>
+                            <div class="table-cell">куб. метр</div>
+                            <div class="table-cell">35,20</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="table-cell">Электроснабжение (однотарифный)</div>
+                            <div class="table-cell">кВт·ч</div>
+                            <div class="table-cell">5,47</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="table-cell">Отопление</div>
+                            <div class="table-cell">кв. метр</div>
+                            <div class="table-cell">32,50</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="table-cell">Газоснабжение</div>
+                            <div class="table-cell">куб. метр</div>
+                            <div class="table-cell">7,50</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="tariffs-category">
+                    <h2>Жилищные услуги</h2>
+                    <div class="tariffs-table">
+                        <div class="table-header">
+                            <div class="table-cell">Услуга</div>
+                            <div class="table-cell">Единица измерения</div>
+                            <div class="table-cell">Тариф, руб.</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="table-cell">Содержание жилого помещения</div>
+                            <div class="table-cell">кв. метр/мес.</div>
+                            <div class="table-cell">25,40</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="table-cell">Техническое обслуживание лифта</div>
+                            <div class="table-cell">кв. метр/мес.</div>
+                            <div class="table-cell">2,15</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="table-cell">Вывоз ТБО</div>
+                            <div class="table-cell">кв. метр/мес.</div>
+                            <div class="table-cell">5,80</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="table-cell">Обслуживание домофона</div>
+                            <div class="table-cell">квартира/мес.</div>
+                            <div class="table-cell">150,00</div>
+                        </div>
+                        <div class="table-row">
+                            <div class="table-cell">Обслуживание антенны</div>
+                            <div class="table-cell">квартира/мес.</div>
+                            <div class="table-cell">80,00</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="payment-methods">
+                    <h2>Способы оплаты</h2>
+                    <div class="payment-cards">
+                        <div class="payment-card">
+                            <div class="payment-icon">🏦</div>
+                            <h3>Онлайн-банкинг</h3>
+                            <p>Оплата через сайт банка</p>
+                        </div>
+                        <div class="payment-card">
+                            <div class="payment-icon">💻</div>
+                            <h3>Личный кабинет</h3>
+                            <p>Быстрая оплата через ваш личный кабинет на нашем сайте</p>
+                        </div>
+                        <div class="payment-card">
+                            <div class="payment-icon">🏪</div>
+                            <h3>Терминалы оплаты</h3>
+                            <p>Оплата через терминалы в отделениях банков и торговых центрах</p>
+                        </div>
+                        <div class="payment-card">
+                            <div class="payment-icon">📱</div>
+                            <h3>Мобильные приложения</h3>
+                            <p>Оплата через популярные платежные приложения</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>УК "Домовой"</h3>
+                    <p>Современные решения для управления жилой недвижимостью</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Сервисы</h4>
+                    <a href="{{ url_for('personal') }}">Личный кабинет</a>
+                    <a href="{{ url_for('services') }}">Услуги</a>
+                    <a href="{{ url_for('contacts') }}">Обращения</a>
+                    <a href="{{ url_for('events') }}">Календарь</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 УК "Домовой". Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const fontSizeToggle = document.getElementById('font-size-toggle');
+
+            if (localStorage.getItem('largeFont') === 'true') {
+                document.body.classList.add('large-font');
+                fontSizeToggle.classList.add('active');
+            }
+
+            fontSizeToggle.addEventListener('click', function() {
+                document.body.classList.toggle('large-font');
+                fontSizeToggle.classList.toggle('active');
+                localStorage.setItem('largeFont', document.body.classList.contains('large-font'));
+            });
+        });
+    </script>
+</body>
+</html>

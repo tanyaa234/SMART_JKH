@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>УК "Домовой" - Современное управление ЖКХ</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .font-size-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--text-color);
+            margin-left: 1rem;
+            padding: 0.5rem;
+            border-radius: 50%;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+        }
+
+        .font-size-btn:hover {
+            background: var(--bg-light);
+            color: var(--primary-color);
+        }
+
+        .font-size-btn.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        body.large-font {
+            font-size: 1.2em;
+        }
+
+        body.large-font h1 {
+            font-size: 2.5rem;
+        }
+
+        body.large-font h2 {
+            font-size: 2rem;
+        }
+
+        body.large-font h3 {
+            font-size: 1.5rem;
+        }
+
+        body.large-font p,
+        body.large-font li,
+        body.large-font span,
+        body.large-font a,
+        body.large-font input,
+        body.large-font textarea,
+        body.large-font select,
+        body.large-font button {
+            font-size: 1.2rem;
+        }
+
+        .events-preview {
+            text-align: center;
+            padding: 3rem 0;
+            background: linear-gradient(135deg, #f0f9ff 0%, #e0f2fe 100%);
+            border-radius: var(--radius);
+            margin: 3rem 0;
+        }
+
+        .events-preview h2 {
+            margin-bottom: 1.5rem;
+            color: var(--text-color);
+        }
+
+        .events-preview p {
+            color: var(--text-light);
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .events-actions {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .events-actions .btn {
+            min-width: 200px;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>УК "Домовой"</h1>
+                    <span>Умное управление вашим домом</span>
+                </div>
+                <nav class="nav">
+                    <a href="{{ url_for('index') }}" class="nav-link active">Главная</a>
+                    <a href="{{ url_for('services') }}" class="nav-link">Услуги</a>
+                    <a href="{{ url_for('tariffs') }}" class="nav-link">Тарифы</a>
+                    <a href="{{ url_for('contacts') }}" class="nav-link">Обращения</a>
+                    <a href="{{ url_for('events') }}" class="nav-link">Календарь</a>
+                    <a href="{{ url_for('personal') }}" class="nav-link login-btn">Личный кабинет</a>
+                </nav>
+                <button id="font-size-toggle" class="font-size-btn" title="Увеличить шрифт">
+                    <i class="fas fa-eye"></i>
+                </button>
+                <button class="mobile-menu-btn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="container">
+                <div class="hero-content hero-content-centered">
+                    <div class="hero-text text-center">
+                        <h1>Современный подход к управлению ЖКХ</h1>
+                        <p>Цифровые решения для комфортной жизни в вашем доме. Онлайн-сервисы, прозрачные расчеты и быстрая техническая поддержка.</p>
+                        <div class="hero-buttons">
+                            <a href="{{ url_for('personal') }}" class="btn btn-primary">Войти в личный кабинет</a>
+                            <a href="{{ url_for('services') }}" class="btn btn-secondary">Наши услуги</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="features">
+            <div class="container">
+                <h2>Почему выбирают нас</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feature-icon">⚡</div>
+                        <h3>Онлайн-сервисы</h3>
+                        <p>Управляйте услугами через личный кабинет в любое время</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">📱</div>
+                        <h3>Мобильные уведомления</h3>
+                        <p>Получайте актуальную информацию о работах и платежах</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">💳</div>
+                        <h3>Прозрачные платежи</h3>
+                        <p>Детализированные квитанции и история платежей онлайн</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feature-icon">🔧</div>
+                        <h3>Быстрая поддержка</h3>
+                        <p>Круглосуточная техническая поддержка и аварийная служба</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="events-preview">
+            <div class="container">
+                <h2>Ближайшие события</h2>
+                <p>Следите за субботниками, встречами с УК, праздниками и важными датами в нашем календаре</p>
+                <div class="events-actions">
+                    <a href="{{ url_for('events') }}" class="btn btn-primary">
+                        <i class="fas fa-calendar-alt"></i> Посмотреть календарь
+                    </a>
+                    <a href="{{ url_for('events') }}" class="btn btn-secondary" onclick="showAddEventForm(event)">
+                        <i class="fas fa-plus"></i> Добавить событие
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <section class="news">
+            <div class="container">
+                <h2>Последние новости</h2>
+                <div class="news-grid">
+                    <article class="news-card">
+                        <div class="news-date">05.12.2025</div>
+                        <h3>Завершен капитальный ремонт</h3>
+                        <p>Успешно завершен капитальный ремонт кровли дома</p>
+                    </article>
+                    <article class="news-card">
+                        <div class="news-date">03.12.2025</div>
+                        <h3>Новые лифты установлены</h3>
+                        <p>В домах №7 и №9 завершена установка современных лифтов с системой безопасности</p>
+                    </article>
+                    <article class="news-card">
+                        <div class="news-date">01.12.2025</div>
+                        <h3>Обновление системы отопления</h3>
+                        <p>Начаты работы по модернизации системы отопления в жилых домах</p>
+                    </article>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>УК "Домовой"</h3>
+                    <p>Современные решения для управления жилой недвижимостью</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Сервисы</h4>
+                    <a href="{{ url_for('personal') }}">Личный кабинет</a>
+                    <a href="{{ url_for('services') }}">Услуги</a>
+                    <a href="{{ url_for('contacts') }}">Обращения</a>
+                    <a href="{{ url_for('events') }}">Календарь</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 УК "Домовой". Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const fontSizeToggle = document.getElementById('font-size-toggle');
+
+            if (localStorage.getItem('largeFont') === 'true') {
+                document.body.classList.add('large-font');
+                fontSizeToggle.classList.add('active');
+            }
+
+            fontSizeToggle.addEventListener('click', function() {
+                document.body.classList.toggle('large-font');
+                fontSizeToggle.classList.toggle('active');
+                localStorage.setItem('largeFont', document.body.classList.contains('large-font'));
+            });
+        });
+
+        function showAddEventForm(e) {
+            e.preventDefault();
+
+            fetch('/api/current_user')
+                .then(response => response.json())
+                .then(data => {
+                    if (data.success) {
+                        window.location.href = '/events';
+                    } else {
+                        if (confirm('Для добавления события необходимо войти в систему. Перейти к авторизации?')) {
+                            window.location.href = '/personal';
+                        }
+                    }
+                })
+                .catch(error => {
+                    console.error('Ошибка проверки авторизации:', error);
+                    window.location.href = '/personal';
+                });
+        }
+    </script>
+</body>
+</html>

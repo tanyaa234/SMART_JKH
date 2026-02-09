@@ -1,0 +1,233 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Услуги - УК "Домовой"</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .font-size-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--text-color);
+            margin-left: 1rem;
+            padding: 0.5rem;
+            border-radius: 50%;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+        }
+
+        .font-size-btn:hover {
+            background: var(--bg-light);
+            color: var(--primary-color);
+        }
+
+        .font-size-btn.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        body.large-font {
+            font-size: 1.2em;
+        }
+
+        body.large-font h1 {
+            font-size: 2.5rem;
+        }
+
+        body.large-font h2 {
+            font-size: 2rem;
+        }
+
+        body.large-font h3 {
+            font-size: 1.5rem;
+        }
+
+        body.large-font p,
+        body.large-font li,
+        body.large-font span,
+        body.large-font a,
+        body.large-font input,
+        body.large-font textarea,
+        body.large-font select,
+        body.large-font button {
+            font-size: 1.2rem;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>УК "Домовой"</h1>
+                    <span>Умное управление вашим домом</span>
+                </div>
+                <nav class="nav">
+                    <a href="{{ url_for('index') }}" class="nav-link">Главная</a>
+                    <a href="{{ url_for('services') }}" class="nav-link active">Услуги</a>
+                    <a href="{{ url_for('tariffs') }}" class="nav-link">Тарифы</a>
+                    <a href="{{ url_for('contacts') }}" class="nav-link">Обращения</a>
+                    <a href="{{ url_for('events') }}" class="nav-link">Календарь</a>
+                    <a href="{{ url_for('personal') }}" class="nav-link login-btn">Личный кабинет</a>
+                </nav>
+                <button id="font-size-toggle" class="font-size-btn" title="Увеличить шрифт">
+                    <i class="fas fa-eye"></i>
+                </button>
+                <button class="mobile-menu-btn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <div class="page-hero-content">
+                    <h1>Наши услуги</h1>
+                    <p>Полный комплекс услуг по управлению и обслуживанию многоквартирных домов</p>
+                </div>
+            </div>
+        </section>
+
+        <section class="services-section">
+            <div class="container">
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-icon">🏠</div>
+                        <h3>Управление домом</h3>
+                        <p>Комплексное управление многоквартирным домом, включая техническое обслуживание и содержание общего имущества</p>
+                        <ul class="service-features">
+                            <li>Техническое обслуживание</li>
+                            <li>Содержание общего имущества</li>
+                            <li>Уборка мест общего пользования</li>
+                            <li>Озеленение территории</li>
+                        </ul>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">🔥</div>
+                        <h3>Отопление и ГВС</h3>
+                        <p>Обеспечение бесперебойной подачи тепловой энергии и горячего водоснабжения</p>
+                        <ul class="service-features">
+                            <li>Подготовка к отопительному сезону</li>
+                            <li>Обслуживание тепловых узлов</li>
+                            <li>Регулировка систем отопления</li>
+                            <li>Аварийное обслуживание</li>
+                        </ul>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">💧</div>
+                        <h3>Водоснабжение</h3>
+                        <p>Организация холодного водоснабжения и водоотведения для комфортного проживания</p>
+                        <ul class="service-features">
+                            <li>Обслуживание водопроводных сетей</li>
+                            <li>Прочистка канализации</li>
+                            <li>Замена сантехнического оборудования</li>
+                            <li>Ликвидация аварийных ситуаций</li>
+                        </ul>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">⚡</div>
+                        <h3>Электроснабжение</h3>
+                        <p>Обеспечение надежного электроснабжения и обслуживание электрооборудования</p>
+                        <ul class="service-features">
+                            <li>Обслуживание электрических сетей</li>
+                            <li>Ремонт электрооборудования</li>
+                            <li>Замена осветительных приборов</li>
+                            <li>Монтаж систем автоматики</li>
+                        </ul>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">🛠️</div>
+                        <h3>Текущий ремонт</h3>
+                        <p>Проведение работ по поддержанию эксплуатационных характеристик дома</p>
+                        <ul class="service-features">
+                            <li>Ремонт фасадов и кровли</li>
+                            <li>Восстановление подвальных помещений</li>
+                            <li>Ремонт лифтового оборудования</li>
+                            <li>Благоустройство территории</li>
+                        </ul>
+                    </div>
+
+                    <div class="service-card">
+                        <div class="service-icon">🗑️</div>
+                        <h3>Вывоз ТБО</h3>
+                        <p>Организация своевременного вывоза твердых бытовых отходов</p>
+                        <ul class="service-features">
+                            <li>Регулярный вывоз мусора</li>
+                            <li>Обслуживание мусорных площадок</li>
+                            <li>Сортировка отходов</li>
+                            <li>Экологическая утилизация</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="cta-section">
+            <div class="container">
+                <div class="cta-content">
+                    <h2>Нужна консультация по услугам?</h2>
+                    <p>Наши специалисты готовы ответить на все ваши вопросы и подобрать оптимальные решения</p>
+                    <div class="cta-buttons">
+                        <a href="{{ url_for('contacts') }}" class="btn btn-primary">Связаться с нами</a>
+                        <a href="{{ url_for('personal') }}" class="btn btn-secondary">Личный кабинет</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>УК "Домовой"</h3>
+                    <p>Современные решения для управления жилой недвижимостью</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Сервисы</h4>
+                    <a href="{{ url_for('personal') }}">Личный кабинет</a>
+                    <a href="{{ url_for('services') }}">Услуги</a>
+                    <a href="{{ url_for('contacts') }}">Обращения</a>
+                    <a href="{{ url_for('events') }}">Календарь</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 УК "Домовой". Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const fontSizeToggle = document.getElementById('font-size-toggle');
+
+            if (localStorage.getItem('largeFont') === 'true') {
+                document.body.classList.add('large-font');
+                fontSizeToggle.classList.add('active');
+            }
+
+            fontSizeToggle.addEventListener('click', function() {
+                document.body.classList.toggle('large-font');
+                fontSizeToggle.classList.toggle('active');
+                localStorage.setItem('largeFont', document.body.classList.contains('large-font'));
+            });
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Календарь событий - УК "Домовой"</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.css">
+    <style>
+        .font-size-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1.5rem;
+            color: var(--text-color);
+            margin-left: 1rem;
+            padding: 0.5rem;
+            border-radius: 50%;
+            transition: var(--transition);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 44px;
+            height: 44px;
+        }
+
+        .font-size-btn:hover {
+            background: var(--bg-light);
+            color: var(--primary-color);
+        }
+
+        .font-size-btn.active {
+            background: var(--primary-color);
+            color: white;
+        }
+
+        body.large-font {
+            font-size: 1.2em;
+        }
+
+        body.large-font h1 {
+            font-size: 2.5rem;
+        }
+
+        body.large-font h2 {
+            font-size: 2rem;
+        }
+
+        body.large-font h3 {
+            font-size: 1.5rem;
+        }
+
+        body.large-font p,
+        body.large-font li,
+        body.large-font span,
+        body.large-font a,
+        body.large-font input,
+        body.large-font textarea,
+        body.large-font select,
+        body.large-font button {
+            font-size: 1.2rem;
+        }
+
+        .calendar-container {
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+        }
+
+        .calendar-legend {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin: 1rem 0 2rem 0;
+        }
+
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1rem;
+            background: var(--bg-light);
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .legend-color {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .event-subotnik { background: #10b981; }
+        .event-meeting { background: #3b82f6; }
+        .event-holiday { background: #f59e0b; }
+        .event-payment { background: #ef4444; }
+        .event-repair { background: #8b5cf6; }
+
+        .fc {
+            height: 600px;
+        }
+
+        .fc-event {
+            border: none;
+            padding: 2px 5px;
+            font-size: 0.9rem;
+        }
+
+        .add-event-form {
+            background: var(--bg-light);
+            padding: 1.5rem;
+            border-radius: var(--radius);
+            margin-top: 2rem;
+        }
+
+        .event-details-modal .modal-content {
+            max-width: 500px;
+        }
+
+        .event-info {
+            display: grid;
+            gap: 1rem;
+        }
+
+        .event-info-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+        }
+
+        .event-info-item i {
+            color: var(--primary-color);
+            margin-top: 0.2rem;
+        }
+
+        .upcoming-events {
+            margin-top: 2rem;
+        }
+
+        .upcoming-event-card {
+            background: white;
+            border-left: 4px solid var(--primary-color);
+            padding: 1rem;
+            margin-bottom: 1rem;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            transition: var(--transition);
+        }
+
+        .upcoming-event-card:hover {
+            transform: translateX(5px);
+        }
+
+        .event-date-badge {
+            background: var(--primary-color);
+            color: white;
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            display: inline-block;
+            margin-bottom: 0.5rem;
+        }
+
+        .fc-toolbar-title {
+            font-size: 1.5rem !important;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <h1>УК "Домовой"</h1>
+                    <span>Умное управление вашим домом</span>
+                </div>
+                <nav class="nav">
+                    <a href="{{ url_for('index') }}" class="nav-link">Главная</a>
+                    <a href="{{ url_for('services') }}" class="nav-link">Услуги</a>
+                    <a href="{{ url_for('tariffs') }}" class="nav-link">Тарифы</a>
+                    <a href="{{ url_for('contacts') }}" class="nav-link">Обращения</a>
+                    <a href="{{ url_for('events') }}" class="nav-link active">Календарь</a>
+                    <a href="{{ url_for('personal') }}" class="nav-link login-btn">Личный кабинет</a>
+                </nav>
+                <button id="font-size-toggle" class="font-size-btn" title="Увеличить шрифт">
+                    <i class="fas fa-eye"></i>
+                </button>
+                <button class="mobile-menu-btn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <section class="page-hero">
+            <div class="container">
+                <div class="page-hero-content">
+                    <h1>Календарь событий</h1>
+                    <p>Планирование субботников, встреч с УК, праздников и важных дат</p>
+                </div>
+            </div>
+        </section>
+
+        <div class="container">
+            <div class="calendar-header">
+                <h2><i class="far fa-calendar-alt"></i> Календарь событий дома</h2>
+                <button class="btn btn-primary" id="add-event-btn">
+                    <i class="fas fa-plus"></i> Добавить событие
+                </button>
+            </div>
+
+            <div class="calendar-legend">
+                <div class="legend-item">
+                    <span class="legend-color event-subotnik"></span>
+                    <span>Субботник</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color event-meeting"></span>
+                    <span>Встреча с УК</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color event-holiday"></span>
+                    <span>Праздник</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color event-payment"></span>
+                    <span>Оплата</span>
+                </div>
+                <div class="legend-item">
+                    <span class="legend-color event-repair"></span>
+                    <span>Ремонтные работы</span>
+                </div>
+            </div>
+
+            <div class="calendar-container">
+                <div id="calendar"></div>
+            </div>
+
+            <div class="upcoming-events">
+                <h3><i class="fas fa-bell"></i> Ближайшие события</h3>
+                <div id="upcoming-events-list">
+                    <!-- События будут загружены здесь -->
+                </div>
+            </div>
+
+            <div class="add-event-form" id="add-event-form" style="display: none;">
+                <h3><i class="fas fa-plus-circle"></i> Новое событие</h3>
+                <form id="event-form">
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="event-title">Название события *</label>
+                            <input type="text" id="event-title" required placeholder="Например: Общий субботник">
+                        </div>
+                        <div class="form-group">
+                            <label for="event-type">Тип события *</label>
+                            <select id="event-type" required>
+                                <option value="">Выберите тип</option>
+                                <option value="subotnik">Субботник</option>
+                                <option value="meeting">Встреча с УК</option>
+                                <option value="holiday">Праздник</option>
+                                <option value="payment">Срок оплаты</option>
+                                <option value="repair">Ремонтные работы</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="event-start">Дата начала *</label>
+                            <input type="datetime-local" id="event-start" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="event-end">Дата окончания *</label>
+                            <input type="datetime-local" id="event-end" required>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="event-description">Описание</label>
+                        <textarea id="event-description" rows="3" placeholder="Подробное описание события..."></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="event-location">Место проведения</label>
+                        <input type="text" id="event-location" placeholder="Например: Двор дома №15">
+                    </div>
+
+                    <div class="form-group">
+                        <label>
+                            <input type="checkbox" id="event-repeat"> Повторяющееся событие
+                        </label>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="btn btn-primary">
+                            <i class="fas fa-calendar-plus"></i> Добавить в календарь
+                        </button>
+                        <button type="button" class="btn btn-secondary" id="cancel-event-btn">
+                            Отмена
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <div id="event-detail-modal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="event-detail-title"></h2>
+                <span class="close-modal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="event-info">
+                    <div class="event-info-item">
+                        <i class="far fa-calendar"></i>
+                        <div>
+                            <strong>Дата:</strong>
+                            <p id="event-detail-date"></p>
+                        </div>
+                    </div>
+                    <div class="event-info-item">
+                        <i class="fas fa-map-marker-alt"></i>
+                        <div>
+                            <strong>Место:</strong>
+                            <p id="event-detail-location"></p>
+                        </div>
+                    </div>
+                    <div class="event-info-item">
+                        <i class="fas fa-info-circle"></i>
+                        <div>
+                            <strong>Описание:</strong>
+                            <p id="event-detail-description"></p>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button class="btn btn-primary" id="add-to-calendar-btn">
+                        <i class="fas fa-calendar-plus"></i> Добавить в мой календарь
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>УК "Домовой"</h3>
+                    <p>Организация событий и мероприятий для жильцов</p>
+                </div>
+                <div class="footer-section">
+                    <h4>Календарь</h4>
+                    <a href="#" id="show-subotniki">Субботники</a>
+                    <a href="#" id="show-meetings">Встречи с УК</a>
+                    <a href="#" id="show-payments">Сроки оплат</a>
+                </div>
+                <div class="footer-section">
+                    <h4>Помощь</h4>
+                    <a href="{{ url_for('contacts') }}">Обратная связь</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 УК "Домовой". Все события актуальны и проверяются администрацией.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/main.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/fullcalendar@5.11.3/locales/ru.js"></script>
+    <script src="{{ url_for('static', filename='js/events.js') }}"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const fontSizeToggle = document.getElementById('font-size-toggle');
+
+            if (localStorage.getItem('largeFont') === 'true') {
+                document.body.classList.add('large-font');
+                fontSizeToggle.classList.add('active');
+            }
+
+            fontSizeToggle.addEventListener('click', function() {
+                document.body.classList.toggle('large-font');
+                fontSizeToggle.classList.toggle('active');
+                localStorage.setItem('largeFont', document.body.classList.contains('large-font'));
+            });
+        });
+    </script>
+</body>
+</html>
